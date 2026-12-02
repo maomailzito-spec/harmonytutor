@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<!-- L'INDIRIZZO DELL'ACQUISTO: harmonytutor.it/acquista
+
+     Questa pagina non vende niente: manda al negozio. Esiste perché il pulsante «Acquista» dell'app
+     apre QUESTO indirizzo, e non quello del negozio: una copia installata non si può correggere,
+     un rimando sul sito sì. Quando il negozio cambia (Lemon Squeezy smette di vendere il
+     31/03/2027) si cambia UNA riga, l'href del link qui sotto con id="negozio", e tutte le copie
+     dell'app installate vanno al negozio nuovo senza aggiornarsi.
+
+     NON RINOMINARE e NON CANCELLARE questo file: il suo indirizzo è scritto nelle app installate. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harmony Tutor</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0f1923;color:#d0d8e0;line-height:1.7;font-size:17px;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+h1{font-family:Georgia,serif;font-weight:400;font-size:1.6rem;color:#eef2f5;margin-bottom:12px}
+h1 span{color:#2ec4a0}
+p{margin-bottom:24px;color:#7a8a9a}
+a.vai{background:#2ec4a0;color:#0f1923;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:600;display:inline-block}
+a.vai span{display:block}
+/* Senza JavaScript la lingua non si sceglie e il rimando non parte: si vedono tutte e due, col pulsante. */
+html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Harmony <span>Tutor</span></h1>
+<p lang="it">Ti stiamo portando alla pagina d'acquisto&hellip;</p>
+<p lang="en">Taking you to the purchase page&hellip;</p>
+<!-- IL NEGOZIO: è questa la riga da cambiare. -->
+<a id="negozio" class="vai" rel="noopener" href="https://harmonytutor.lemonsqueezy.com/checkout/buy/a5930998-3037-4c81-9990-2ebe269c7911"><span lang="it">Vai all'acquisto</span><span lang="en">Go to the purchase page</span></a>
+</main>
+<script>
+(function(){
+  // La lingua delle due righe qui sopra (si vedono solo se il rimando tarda): quella del browser.
+  var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || 'it').toLowerCase();
+  var lingua = browser.indexOf('it') === 0 ? 'it' : 'en';
+  document.documentElement.setAttribute('data-lang', lingua);
+  document.documentElement.setAttribute('lang', lingua);
+  // Il rimando: l'indirizzo è quello del link, così sta scritto in un posto solo. `replace` non
+  // lascia questa pagina nella cronologia: «Indietro» dal negozio non ci ricade dentro.
+  var negozio = document.getElementById('negozio').getAttribute('href');
+  window.location.replace(negozio);
+})();
+</script>
+</body>
+</html>
