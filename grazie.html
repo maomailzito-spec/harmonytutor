@@ -79,6 +79,12 @@ section{padding:72px 24px}.container{max-width:1080px;margin:0 auto}
 footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);color:var(--text-muted);font-size:.82rem}footer a{color:var(--teal);text-decoration:none}.footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap}
 .lang-switch{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);font-size:.78rem;color:var(--text-muted);text-decoration:none;font-weight:600;transition:all .2s;cursor:pointer}.lang-switch:hover{border-color:var(--teal);color:var(--teal)}
 @media(max-width:768px){section{padding:52px 16px}.hero{padding-top:110px;padding-bottom:48px}.steps-card{padding:28px 20px}.cta-box{padding:40px 24px}.download-buttons{flex-direction:column;align-items:stretch}.btn-primary,.btn-secondary{justify-content:center;text-align:center;padding:14px 20px}}
+.key-card{margin:32px auto 0;max-width:560px;background:var(--navy-card);border:1px solid var(--teal-dim);border-radius:16px;padding:24px 20px;position:relative}
+.key-label{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.key-value{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.95rem,3.4vw,1.25rem);color:var(--text-bright);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;margin-bottom:16px}
+.key-copy{background:var(--teal);color:var(--navy);border:0;padding:10px 24px;border-radius:8px;font:600 .95rem var(--sans);cursor:pointer}.key-copy:hover{background:#25d4aa}
+.key-note{font-size:.88rem;color:var(--text-muted);margin-top:14px}.key-note strong{color:var(--text-bright);font-weight:600;overflow-wrap:anywhere}
+.key-test{color:var(--coral);font-weight:600;font-size:.85rem;margin-bottom:10px}
 /* Le due lingue stanno nella stessa pagina: se ne mostra una. */
 html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !important}
 </style>
@@ -103,6 +109,22 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
 <h1>Thank you for choosing<br><em>Harmony Tutor</em></h1>
 <p class="hero-sub">Your license key is on its way by email, together with the receipt. Below you'll find the app to download and the three steps to activate it.</p>
 <p class="order-line" data-order-line hidden>Order number: <strong data-order-id></strong></p>
+</div>
+<!-- LA CHIAVE, SUBITO (vendite su Stripe). Stripe riporta qui il cliente con ?session_id=cs_…;
+     lo script in fondo chiede la chiave al server delle licenze e la mostra in questa scheda.
+     Senza quel parametro (gli acquisti su Lemon Squeezy, o chi arriva dal link della mail)
+     la scheda resta nascosta e la pagina è quella di sempre. -->
+<div class="key-card" data-key-card hidden>
+<p class="key-test" data-key-test hidden><span lang="it">Vendita di prova: questa chiave scade fra due giorni.</span><span lang="en">Test sale: this key expires in two days.</span></p>
+<div data-key-wait><p class="key-note" style="margin-top:0"><span lang="it">Stiamo preparando la tua chiave di licenza&hellip;</span><span lang="en">Preparing your license key&hellip;</span></p></div>
+<div data-key-ready hidden>
+<p class="key-label"><span lang="it">La tua chiave di licenza</span><span lang="en">Your license key</span></p>
+<p class="key-value" data-key-value></p>
+<button type="button" class="key-copy" data-key-copy><span lang="it" data-copy="Copia la chiave" data-copied="Copiata &#10004;">Copia la chiave</span><span lang="en" data-copy="Copy the key" data-copied="Copied &#10004;">Copy the key</span></button>
+<p class="key-note" data-key-mailed hidden><span lang="it">Te l'abbiamo spedita anche per email, a <strong data-key-email></strong>.</span><span lang="en">We have also emailed it to <strong data-key-email></strong>.</span></p>
+<p class="key-note" data-key-keep hidden><span lang="it">Copiala e conservala: ti servir&agrave; di nuovo se cambi computer.</span><span lang="en">Copy it and keep it safe: you will need it again if you change computer.</span></p>
+</div>
+<div data-key-late hidden><p class="key-note" style="margin-top:0"><span lang="it">La chiave ti sta arrivando per email. Se non la vedi entro qualche minuto, guarda nella posta indesiderata o scrivici.</span><span lang="en">Your key is on its way by email. If you don't see it within a few minutes, check your spam folder or write to us.</span></p></div>
 </div>
 </div></section>
 
@@ -233,6 +255,86 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
       mail[m].setAttribute('href', 'mailto:harmonytutorpro@gmail.com?subject=' + encodeURIComponent(oggetto));
     }
   }
+
+  // LA CHIAVE, SUBITO (vendite su Stripe). Con ?session_id=cs_… nell'indirizzo si chiede la
+  // chiave al server delle licenze: la crea quando Stripe lo avvisa della vendita, di solito
+  // entro pochi secondi, quindi «non ancora» (404) vuol dire riprovare. Dopo un minuto si
+  // smette e si dice di guardare la mail, che parte comunque.
+  (function(){
+    var sessione = parametri ? (parametri.get('session_id') || '').trim() : '';
+    if (!/^cs_(test|live)_[A-Za-z0-9]{8,250}$/.test(sessione)) return;
+    var scheda = document.querySelector('[data-key-card]');
+    if (!scheda || !window.fetch) return;
+    var pezzo = function(nome){ return scheda.querySelector('[data-key-' + nome + ']'); };
+    var SERVER = 'https://license.harmonytutor.it/stripe/chiave?sessione=';
+    var OGNI_MS = 2000, MASSIMO = 30, tentativi = 0;
+    scheda.hidden = false;
+
+    // L'acquisto, detto a GA4 una volta sola per vendita (come sopra per Lemon Squeezy).
+    // Le vendite di prova non si contano.
+    function acquistoPerGA(dati){
+      if (sessione.indexOf('cs_test_') === 0 || (dati && dati.prova)) return;
+      var segno = 'ht_purchase_inviato_' + sessione;
+      try { if (window.localStorage.getItem(segno) === '1') return; } catch (e) {}
+      var evento = { transaction_id: sessione, currency: dati && dati.valuta ? String(dati.valuta).toUpperCase() : 'EUR' };
+      if (dati && typeof dati.importo === 'number') evento.value = dati.importo / 100;
+      if (typeof gtag === 'function') gtag('event', 'purchase', evento);
+      try { window.localStorage.setItem(segno, '1'); } catch (e) {}
+    }
+    function pronta(dati){
+      pezzo('wait').hidden = true;
+      pezzo('value').textContent = dati.chiave;
+      if (dati.prova) pezzo('test').hidden = false;
+      var indirizzi = scheda.querySelectorAll('[data-key-email]');
+      for (var i = 0; i < indirizzi.length; i++) indirizzi[i].textContent = dati.email || '';
+      pezzo(dati.mailSpedita && dati.email ? 'mailed' : 'keep').hidden = false;
+      pezzo('ready').hidden = false;
+      acquistoPerGA(dati);
+    }
+    function tardi(){
+      pezzo('wait').hidden = true;
+      pezzo('late').hidden = false;
+      acquistoPerGA(null);
+    }
+    function riprova(){
+      if (tentativi >= MASSIMO) return tardi();
+      window.setTimeout(chiedi, OGNI_MS);
+    }
+    function chiedi(){
+      tentativi++;
+      window.fetch(SERVER + encodeURIComponent(sessione), { cache: 'no-store' }).then(function(r){
+        if (r.status === 200) {
+          return r.json().then(function(dati){ if (dati && dati.pronta && dati.chiave) pronta(dati); else riprova(); });
+        }
+        if (r.status === 404 || r.status >= 500) return riprova();
+        // 400, 410: per questa vendita la pagina non ha una chiave da mostrare (indirizzo
+        // sbagliato, ordine rimborsato, più di trenta giorni): la scheda si toglie.
+        scheda.hidden = true;
+      }).catch(riprova);
+    }
+    chiedi();
+
+    pezzo('copy').addEventListener('click', function(){
+      var chiave = pezzo('value').textContent;
+      var etichette = this.querySelectorAll('[data-copy]');
+      function fatto(){
+        for (var i = 0; i < etichette.length; i++) etichette[i].textContent = etichette[i].getAttribute('data-copied');
+        window.setTimeout(function(){
+          for (var j = 0; j < etichette.length; j++) etichette[j].textContent = etichette[j].getAttribute('data-copy');
+        }, 2000);
+      }
+      function aMano(){
+        // Senza gli appunti del browser: la chiave si seleziona, e resta da fare ⌘C / Ctrl+C.
+        try {
+          var zona = document.createRange(); zona.selectNodeContents(pezzo('value'));
+          var scelta = window.getSelection(); scelta.removeAllRanges(); scelta.addRange(zona);
+          if (document.execCommand && document.execCommand('copy')) fatto();
+        } catch (e) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(chiave).then(fatto, aMano);
+      else aMano();
+    });
+  })();
 })();
 </script>
 </body>
