@@ -9,6 +9,9 @@
      un rimando sul sito sì. Quando il negozio cambia (Lemon Squeezy smette di vendere il
      31/03/2027) si cambia UNA riga, l'href del link qui sotto con id="negozio", e tutte le copie
      dell'app installate vanno al negozio nuovo senza aggiornarsi.
+     Dal 03/12/2026 il negozio è Stripe (link di pagamento del conto vero, Managed Payments): la
+     chiave la crea il server delle licenze (`/stripe/avviso`) e il cliente torna su /grazie.
+     Le copie dell'app fino alla 1.23.0 aprono ancora Lemon Squeezy direttamente, senza passare di qui.
 
      NON RINOMINARE e NON CANCELLARE questo file: il suo indirizzo è scritto nelle app installate. -->
 <meta name="robots" content="noindex, nofollow">
@@ -32,7 +35,7 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none}
 <p lang="it">Ti stiamo portando alla pagina d'acquisto&hellip;</p>
 <p lang="en">Taking you to the purchase page&hellip;</p>
 <!-- IL NEGOZIO: è questa la riga da cambiare. -->
-<a id="negozio" class="vai" rel="noopener" href="https://harmonytutor.lemonsqueezy.com/checkout/buy/a5930998-3037-4c81-9990-2ebe269c7911"><span lang="it">Vai all'acquisto</span><span lang="en">Go to the purchase page</span></a>
+<a id="negozio" class="vai" rel="noopener" href="https://buy.stripe.com/5kQfZhgXxdc7dx22O767S00"><span lang="it">Vai all'acquisto</span><span lang="en">Go to the purchase page</span></a>
 </main>
 <script>
 (function(){
