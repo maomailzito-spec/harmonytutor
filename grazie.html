@@ -4,19 +4,13 @@
 <meta charset="UTF-8">
 <!-- Pagina d'arrivo dopo l'acquisto: nell'indirizzo ci sono i dati dell'ordine, non va nei motori di ricerca. -->
 <meta name="robots" content="noindex, nofollow">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5L62VXGSS2"></script>
+<script src="conta.js" defer></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-5L62VXGSS2');
-</script>
-<script>
-/* L'ACQUISTO, DETTO A GA4 UNA VOLTA SOLA PER ORDINE.
+/* L'ORDINE DI LEMON SQUEEZY, per mostrarne il numero nella pagina e nelle mail all'assistenza.
    Lemon Squeezy apre questa pagina con ?order_id=…&total=… (le variabili [order_id] e [total]
    del pulsante di conferma). `total` arriva «formattato» (es. «€69.00» o «69,00 €»): qui diventa
-   un numero. Il segno «già inviato» sta nel browser, per ordine: ricaricare la pagina o tornarci
-   dal segnalibro non conta un secondo acquisto. */
+   un numero. Fino al 14/12/2026 l'acquisto si diceva anche a Google Analytics, ora tolto dal sito:
+   le vendite si contano sul server delle licenze. */
 function htTotaleComeNumero(testo){
   if (testo === null || testo === undefined) return null;
   var t = String(testo).replace(/[^\d.,]/g, '');
@@ -41,20 +35,10 @@ var htOrdine = (function(){
   if (/^\[.*\]$/.test(id)) id = '';
   return { id: id, totale: htTotaleComeNumero(p.get('total')) };
 })();
-(function(){
-  if (!htOrdine.id) return;
-  var chiave = 'ht_purchase_inviato_' + htOrdine.id;
-  try { if (window.localStorage.getItem(chiave) === '1') return; } catch (e) {}
-  var evento = { transaction_id: htOrdine.id, currency: 'EUR' };
-  if (htOrdine.totale !== null) evento.value = htOrdine.totale;
-  gtag('event', 'purchase', evento);
-  try { window.localStorage.setItem(chiave, '1'); } catch (e) {}
-})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grazie per l'acquisto — Harmony Tutor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caratteri/caratteri.css">
 <style>
 :root{--navy:#0f1923;--navy-light:#162030;--navy-card:#1a2a3c;--teal:#2ec4a0;--teal-dim:#1a8a70;--gold:#e8a838;--coral:#e8593c;--text:#d0d8e0;--text-bright:#eef2f5;--text-muted:#7a8a9a;--border:#243040;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--navy);color:var(--text);line-height:1.7;font-size:17px}
@@ -134,9 +118,9 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
 <h2 class="section-title">Scarica Harmony Tutor</h2>
 <p class="section-desc">Se hai gi&agrave; installato la versione di prova non devi scaricare niente: basta inserire la licenza.</p>
 <div class="download-buttons">
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" onclick="gtag('event', 'download_windows', {language: 'it', page: 'grazie'});">&#11015; Scarica per Windows (.exe)</a>
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" onclick="gtag('event', 'download_mac_silicon', {language: 'it', page: 'grazie'});">&#11015; Scarica per Mac Apple Silicon (M1/M2/M3/M4)</a>
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" onclick="gtag('event', 'download_mac_intel', {language: 'it', page: 'grazie'});">&#11015; Scarica per Mac Intel (.dmg)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" data-conta="download-cliente win" data-lingua="it">&#11015; Scarica per Windows (.exe)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" data-conta="download-cliente mac-arm" data-lingua="it">&#11015; Scarica per Mac Apple Silicon (M1/M2/M3/M4)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" data-conta="download-cliente mac-intel" data-lingua="it">&#11015; Scarica per Mac Intel (.dmg)</a>
 </div>
 <p class="small-note">Non sai quale Mac hai? Menu Apple &#63743; &rarr; &laquo;Informazioni su questo Mac&raquo; &rarr; voce &laquo;Chip&raquo;: se compare &laquo;Apple M&hellip;&raquo; scegli Apple Silicon, altrimenti Intel.</p>
 <p class="small-note">Versione attuale: <strong>v1.24.0</strong></p>
@@ -146,9 +130,9 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
 <h2 class="section-title">Download Harmony Tutor</h2>
 <p class="section-desc">If you have already installed the trial version there is nothing to download: just enter your license.</p>
 <div class="download-buttons">
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" onclick="gtag('event', 'download_windows', {language: 'en', page: 'grazie'});">&#11015; Download for Windows (.exe)</a>
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" onclick="gtag('event', 'download_mac_silicon', {language: 'en', page: 'grazie'});">&#11015; Download for Mac Apple Silicon (M1/M2/M3/M4)</a>
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" onclick="gtag('event', 'download_mac_intel', {language: 'en', page: 'grazie'});">&#11015; Download for Mac Intel (.dmg)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" data-conta="download-cliente win" data-lingua="en">&#11015; Download for Windows (.exe)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" data-conta="download-cliente mac-arm" data-lingua="en">&#11015; Download for Mac Apple Silicon (M1/M2/M3/M4)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" data-conta="download-cliente mac-intel" data-lingua="en">&#11015; Download for Mac Intel (.dmg)</a>
 </div>
 <p class="small-note">Not sure which Mac you have? Apple menu &#63743; &rarr; &ldquo;About This Mac&rdquo; &rarr; &ldquo;Chip&rdquo;: if it says &ldquo;Apple M&hellip;&rdquo; choose Apple Silicon, otherwise Intel.</p>
 <p class="small-note">Current version: <strong>v1.24.0</strong></p>
@@ -184,13 +168,13 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
 <div lang="it">
 <h2>Qualcosa non va?</h2>
 <p>Se la chiave non arriva o l'attivazione non riesce, scrivici indicando il numero d'ordine: ti rispondiamo noi.</p>
-<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary" data-mail="Harmony Tutor — assistenza" data-mail-order="ordine" onclick="gtag('event', 'contact_email', {language: 'it', page: 'grazie'});">Scrivi all'assistenza</a>
+<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary" data-mail="Harmony Tutor — assistenza" data-mail-order="ordine">Scrivi all'assistenza</a>
 <p class="mail"><a href="mailto:harmonytutorpro@gmail.com">harmonytutorpro@gmail.com</a></p>
 </div>
 <div lang="en">
 <h2>Something not working?</h2>
 <p>If the key doesn't arrive or the activation fails, write to us quoting your order number: we will reply personally.</p>
-<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary" data-mail="Harmony Tutor — support" data-mail-order="order" onclick="gtag('event', 'contact_email', {language: 'en', page: 'grazie'});">Contact support</a>
+<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary" data-mail="Harmony Tutor — support" data-mail-order="order">Contact support</a>
 <p class="mail"><a href="mailto:harmonytutorpro@gmail.com">harmonytutorpro@gmail.com</a></p>
 </div>
 </div></div></section>
@@ -202,6 +186,8 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
 <p lang="en">Harmony Tutor &mdash; The intelligent checker for tonal harmony</p>
 <p style="margin-top:8px" lang="it">&copy; 2026 &mdash; Tutti i diritti riservati</p>
 <p style="margin-top:8px" lang="en">&copy; 2026 &mdash; All rights reserved</p>
+<p style="margin-top:8px" lang="it">Erminio Zito &mdash; P.IVA IT12979400962 &middot; <a href="privacy.html">Privacy</a></p>
+<p style="margin-top:8px" lang="en">Erminio Zito &mdash; VAT no. IT12979400962 &middot; <a href="en/privacy.html">Privacy policy</a></p>
 </footer>
 
 <script>
@@ -270,17 +256,6 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
     var OGNI_MS = 2000, MASSIMO = 30, tentativi = 0;
     scheda.hidden = false;
 
-    // L'acquisto, detto a GA4 una volta sola per vendita (come sopra per Lemon Squeezy).
-    // Le vendite di prova non si contano.
-    function acquistoPerGA(dati){
-      if (sessione.indexOf('cs_test_') === 0 || (dati && dati.prova)) return;
-      var segno = 'ht_purchase_inviato_' + sessione;
-      try { if (window.localStorage.getItem(segno) === '1') return; } catch (e) {}
-      var evento = { transaction_id: sessione, currency: dati && dati.valuta ? String(dati.valuta).toUpperCase() : 'EUR' };
-      if (dati && typeof dati.importo === 'number') evento.value = dati.importo / 100;
-      if (typeof gtag === 'function') gtag('event', 'purchase', evento);
-      try { window.localStorage.setItem(segno, '1'); } catch (e) {}
-    }
     function pronta(dati){
       pezzo('wait').hidden = true;
       pezzo('value').textContent = dati.chiave;
@@ -289,12 +264,10 @@ html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none !
       for (var i = 0; i < indirizzi.length; i++) indirizzi[i].textContent = dati.email || '';
       pezzo(dati.mailSpedita && dati.email ? 'mailed' : 'keep').hidden = false;
       pezzo('ready').hidden = false;
-      acquistoPerGA(dati);
     }
     function tardi(){
       pezzo('wait').hidden = true;
       pezzo('late').hidden = false;
-      acquistoPerGA(null);
     }
     function riprova(){
       if (tentativi >= MASSIMO) return tardi();

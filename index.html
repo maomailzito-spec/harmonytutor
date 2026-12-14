@@ -5,35 +5,13 @@
 <link rel="canonical" href="https://harmonytutor.it/" />
 <link rel="alternate" hreflang="it" href="https://harmonytutor.it/" />
 <link rel="alternate" hreflang="en" href="https://harmonytutor.it/en.html" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5L62VXGSS2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-5L62VXGSS2');
-</script>
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '542271456519023');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=542271456519023&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel Code -->
+<script src="conta.js" defer></script>
+<script src="video.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harmony Tutor — Scrivi l'armonia che senti, senti l'armonia che scrivi</title>
 <meta name="description" content="Editor SATB con analisi armonica in tempo reale: analizza ogni accordo mentre scrivi, realizza le quattro voci e ascoltale orchestrate. Prova gratuita per Mac e Windows.">
 <meta name="google-site-verification" content="XWxD859m5EOPPwfENLN2mc8jLT4NnlyStMecXXqp_PE" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caratteri/caratteri.css">
 <style>
 :root{--navy:#0f1923;--navy-light:#162030;--navy-card:#1a2a3c;--teal:#2ec4a0;--teal-dim:#1a8a70;--gold:#e8a838;--coral:#e8593c;--text:#d0d8e0;--text-bright:#eef2f5;--text-muted:#7a8a9a;--border:#243040;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--navy);color:var(--text);line-height:1.7;font-size:17px}
@@ -63,6 +41,10 @@ footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);co
 @media(max-width:768px){.nav-links,.nav-cta{display:none}.nav-toggle{display:block}nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--navy);border-bottom:1px solid var(--border);padding:20px 24px;gap:16px}section{padding:60px 20px}.hero{padding-top:120px}.hero-buttons{flex-direction:column;align-items:center}.two-col{grid-template-columns:1fr}.cta-box{padding:40px 24px}}
 .lang-switch{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);font-size:.78rem;color:var(--text-muted);text-decoration:none;font-weight:600;transition:all .2s}.lang-switch:hover{border-color:var(--teal);color:var(--teal)}
 .faq-list{display:flex;flex-direction:column;gap:0}.faq-category{font-family:var(--serif);font-size:1.1rem;color:var(--teal);margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}.faq-category:first-child{margin-top:0}.faq-item{border-bottom:1px solid var(--border)}.faq-q{width:100%;background:none;border:none;padding:18px 0;text-align:left;cursor:pointer;font-family:var(--sans);font-size:.95rem;font-weight:500;color:var(--text-bright);display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}.faq-q:hover{color:var(--teal)}.faq-arrow{font-size:.8rem;color:var(--text-muted);transition:transform .3s;flex-shrink:0}.faq-item.open .faq-arrow{transform:rotate(180deg)}.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}.faq-item.open .faq-a{max-height:600px;padding-bottom:18px}.faq-a p{color:var(--text-muted);font-size:.9rem;line-height:1.7}.faq-a p+p{margin-top:10px}
+/* I video: l'anteprima e, al clic, il riquadro di YouTube (video.js). */
+.video-facciata{position:absolute;inset:0;display:block;background:#000;cursor:pointer}.video-facciata img{width:100%;height:100%;object-fit:cover;display:block}
+.video-play{position:absolute;left:50%;top:50%;width:72px;height:50px;margin:-25px 0 0 -36px;border-radius:14px;background:rgba(15,25,35,.82);transition:background .2s}.video-play::after{content:'';position:absolute;left:29px;top:15px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.video-facciata:hover .video-play,.video-facciata:focus-visible .video-play{background:var(--teal)}
 </style>
 <script type="application/ld+json">
 {
@@ -111,17 +93,13 @@ footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);co
 <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px; max-width:620px; margin-left:auto; margin-right:auto;">Basato sui principali trattati di armonia: Dubois, Piston, Delamont, Pedron, Delachi, De Ninno e altri. Corpus di oltre 280 brani ed esempi analizzati.</p>
 
 <div class="hero-buttons">
-    <a href="#download-demo" class="btn-primary" onclick="gtag('event', 'click_hero_cta', {language: 'it'});">Scarica la Demo (10 Giorni)</a>
+    <a href="#download-demo" class="btn-primary">Scarica la Demo (10 Giorni)</a>
     <a href="#demo-video" class="btn-secondary">Guarda le altre funzioni</a>
 </div>
 <span class="trust-text">&#10004; Download sicuro per macOS e Windows &bull; Nessuna carta di credito</span>
 
 <div class="hero-video-container fade-in">
-<iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-src="https://www.youtube.com/embed/ZYZzf92lyNs"
-title="Harmony Tutor — Presentazione"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen></iframe>
+<a class="video-facciata" href="https://www.youtube.com/watch?v=ZYZzf92lyNs" data-video="ZYZzf92lyNs" data-titolo="Harmony Tutor — Presentazione" aria-label="Guarda il video: Harmony Tutor — Presentazione"><img src="img/video/ZYZzf92lyNs.jpg" alt="" width="960" height="540"><span class="video-play" aria-hidden="true"></span></a>
 </div>
 </div></section>
 
@@ -130,9 +108,9 @@ allowfullscreen></iframe>
 <span class="section-tag">Inizia Subito</span><h2 class="section-title" style="text-align:center; font-size: 2rem;">Tocca con mano la differenza</h2>
 <p class="section-desc center" style="margin-bottom: 24px;">Prova tutte le funzionalit&agrave; di Harmony Tutor per 10 giorni sul tuo computer. L'installazione richiede meno di un minuto.</p>
 <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-    <a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" onclick="gtag('event', 'download_windows', {language: 'it', version: '1.0.17'});">&#11015; Scarica per Windows (.exe)</a>
-    <a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" style="background:var(--navy-card); color:var(--text-bright);" onclick="gtag('event', 'download_mac_silicon', {language: 'it', version: '1.2.0'});">&#11015; Scarica per Mac Apple Silicon (M1/M2/M3/M4)</a>
-<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" style="background:var(--navy-card); color:var(--text-bright);" onclick="gtag('event', 'download_mac_intel', {language: 'it', version: '1.2.0'});">&#11015; Scarica per Mac Intel (.dmg)</a>
+    <a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-win.exe" class="btn-primary" data-conta="download win">&#11015; Scarica per Windows (.exe)</a>
+    <a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-arm64-mac.dmg" class="btn-secondary" style="background:var(--navy-card); color:var(--text-bright);" data-conta="download mac-arm">&#11015; Scarica per Mac Apple Silicon (M1/M2/M3/M4)</a>
+<a href="https://github.com/maomailzito-spec/harmony-tutor-releases/releases/download/v1.24.0/Harmony.Tutor-1.24.0-x64-mac.dmg" class="btn-secondary" style="background:var(--navy-card); color:var(--text-bright);" data-conta="download mac-intel">&#11015; Scarica per Mac Intel (.dmg)</a>
 <p style="font-size:0.85em; opacity:0.8; margin-top:12px;">Non sai quale scegliere? Menu Apple &#63743; &rarr; "Informazioni su questo Mac" &rarr; voce "Chip": se compare "Apple M&hellip;" scegli Apple Silicon, altrimenti Intel.</p>
 </div>
 <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); text-align: center;">Versione attuale: <strong>v1.24.0</strong></p>
@@ -157,21 +135,13 @@ allowfullscreen></iframe>
 
   <div>
 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; border:1px solid var(--border); box-shadow:0 16px 50px rgba(0,0,0,.35);">
-<iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-src="https://www.youtube.com/embed/HmhiScCRQK4?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-title="Harmony Tutor — Video Tour"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen></iframe>
+<a class="video-facciata" href="https://www.youtube.com/watch?v=HmhiScCRQK4" data-video="HmhiScCRQK4" data-parametri="cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it" data-titolo="Harmony Tutor — Video Tour" aria-label="Guarda il video: Harmony Tutor — Video Tour"><img src="img/video/HmhiScCRQK4.jpg" alt="" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span></a>
 </div>
 <p style="color:var(--text-muted); font-size:.88rem; margin-top:12px;">Video Tour: Analisi armonica SATB in tempo reale</p>
 </div>
   <div>
 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; border:1px solid var(--border); box-shadow:0 16px 50px rgba(0,0,0,.35);">
-<iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-src="https://www.youtube.com/embed/nd-9m5n_Qgo?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-title="Harmony Tutor — Autumn Leaves Analysis"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen></iframe>
+<a class="video-facciata" href="https://www.youtube.com/watch?v=nd-9m5n_Qgo" data-video="nd-9m5n_Qgo" data-parametri="cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it" data-titolo="Harmony Tutor — Autumn Leaves Analysis" aria-label="Guarda il video: Harmony Tutor — Autumn Leaves Analysis"><img src="img/video/nd-9m5n_Qgo.jpg" alt="" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span></a>
 </div>
 <p style="color:var(--text-muted); font-size:.88rem; margin-top:12px;">Autumn Leaves: analisi armonica in tempo reale</p>
 </div>
@@ -208,7 +178,7 @@ allowfullscreen></iframe>
 </ul>
 <p>&Egrave; un'anteprima: il controllo &egrave; ancora in corso di verifica e una valutazione pu&ograve; cambiare nelle prossime versioni. Se qualcosa non ti convince, <a href="mailto:harmonytutorpro@gmail.com" style="color:var(--teal)">scrivici</a>: &egrave; cos&igrave; che questa parte migliora.</p>
 </div>
-<div style="text-align:center;margin-top:40px"><a href="#download-demo" class="btn-primary" onclick="gtag('event', 'click_counterpoint_cta', {language: 'it'});">Provalo nella demo</a></div>
+<div style="text-align:center;margin-top:40px"><a href="#download-demo" class="btn-primary">Provalo nella demo</a></div>
 </div></section>
 
 <section id="didattica" style="background:linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%); border-top: 1px solid var(--border);">
@@ -284,7 +254,7 @@ allowfullscreen></iframe>
 <section id="prezzi"><div class="container"><div style="text-align:center"><span class="section-tag">Prezzi</span><h2 class="section-title" style="text-align:center">Acquisto una tantum</h2><p class="section-desc center">Nessun abbonamento. Compra solo se la demo ti ha convinto.</p></div>
 <div class="pricing-grid fade-in" style="max-width:640px;margin:48px auto 0">
 <div class="price-card featured"><div class="price-tier">Licenza completa</div><div class="price-amount">69&euro; <span style="font-size: 1rem; color: #a0aec0;">IVA inclusa</span></div><div class="price-note" style="font-weight: 700; color: #2dd4bf; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem; margin-top: 4px;">&check; Una tantum &mdash; Nessun abbonamento</div>
-<a href="https://buy.stripe.com/5kQfZhgXxdc7dx22O767S00" class="price-btn price-btn-primary" target="_blank" rel="noopener" onclick="gtag('event', 'click_buy_now', {language: 'it', value: 69, currency: 'EUR'});">Acquista licenza</a>
+<a href="https://buy.stripe.com/5kQfZhgXxdc7dx22O767S00" class="price-btn price-btn-primary" target="_blank" rel="noopener" data-conta="acquista">Acquista licenza</a>
 </div>
 <div class="price-card"><div class="price-tier">Istituto</div><div class="price-amount" style="font-size:2rem;">da 39&euro;<span>/licenza</span></div><div class="price-note">licenze multiple per aule e laboratori</div><ul class="price-features"><li>Tutte le funzionalit&agrave;</li><li>Licenze per aula/laboratorio</li><li>Supporto dedicato</li><li>Fatturazione istituzionale</li><li>Sconto volume</li></ul><a href="mailto:harmonytutorpro@gmail.com" class="price-btn price-btn-secondary">Richiedi preventivo</a></div>
 </div></div></section>
@@ -292,7 +262,7 @@ allowfullscreen></iframe>
 <section id="risorse"><div class="container" style="text-align:center">
 <span class="section-tag">Risorse</span><h2 class="section-title" style="text-align:center">Documentazione</h2>
 <p class="section-desc center">Scarica il manuale utente completo con tutte le funzionalit&agrave;, scorciatoie e istruzioni dettagliate.</p>
-<a href="Harmony_Tutor_Manuale_ITA.pdf" class="btn-secondary" download onclick="gtag('event', 'download_manual', {language: 'it'});">&#8595; Scarica il manuale utente (PDF)</a>
+<a href="Harmony_Tutor_Manuale_ITA.pdf" class="btn-secondary" download data-conta="manuale">&#8595; Scarica il manuale utente (PDF)</a>
 </div></section>
 
 <section id="faq" style="background:var(--navy-light); border-top:1px solid var(--border);">
@@ -327,10 +297,10 @@ allowfullscreen></iframe>
 
 <section class="cta" id="contatti"><div class="container"><div class="cta-box fade-in">
 <h2>Hai dubbi sull'installazione?</h2><p>Scrivici per informazioni, supporto tecnico o richieste per il conservatorio.</p>
-<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary" onclick="gtag('event', 'contact_email', {language: 'it'});">Contattaci via Email</a>
+<a href="mailto:harmonytutorpro@gmail.com" class="btn-primary">Contattaci via Email</a>
 </div></div></section>
 
-<footer><div class="footer-links"><a href="#funzioni">Funzioni</a><a href="#didattica">Didattica</a><a href="#prezzi">Prezzi</a><a href="#risorse">Manuale</a><a href="#faq">FAQ</a><a href="mailto:harmonytutorpro@gmail.com">Contatti</a><a href="en.html" class="lang-switch">EN</a></div><p>Harmony Tutor &mdash; L'editor intelligente per l'armonia tonale</p><p style="margin-top:8px">&copy; 2026 &mdash; Tutti i diritti riservati</p></footer>
+<footer><div class="footer-links"><a href="#funzioni">Funzioni</a><a href="#didattica">Didattica</a><a href="#prezzi">Prezzi</a><a href="#risorse">Manuale</a><a href="#faq">FAQ</a><a href="mailto:harmonytutorpro@gmail.com">Contatti</a><a href="en.html" class="lang-switch">EN</a></div><p>Harmony Tutor &mdash; L'editor intelligente per l'armonia tonale</p><p style="margin-top:8px">&copy; 2026 &mdash; Tutti i diritti riservati</p><p style="margin-top:8px">Erminio Zito &mdash; P.IVA IT12979400962 &middot; <a href="privacy.html">Privacy</a></p></footer>
 
 <script>const f=document.querySelectorAll('.fade-in'),o=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('visible');o.unobserve(i.target)}})},{threshold:.15});f.forEach(e=>o.observe(e))</script>
 </body>
